@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-ink-50 text-ink-800 antialiased;
+  font-feature-settings: "kern";
+}
+
+/* subtle focus ring in the brand green */
+:focus-visible {
+  outline: 2px solid theme("colors.sage.500");
+  outline-offset: 2px;
+}
+
+.sheet-page {
+  box-shadow: 0 1px 2px rgba(34, 33, 31, 0.06), 0 10px 30px rgba(34, 33, 31, 0.08);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: fade-up 0.35s ease-out both; }
+
+/* ---------- A4 print ---------- */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: #fff !important;
+    width: 210mm;
+  }
+  .sheet-wrap {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet-wrap:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .sheet-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    max-width: none !important;
+    aspect-ratio: auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}
