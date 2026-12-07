@@ -100,10 +100,16 @@ function SetupNotice() {
     <div className="mb-8 rounded-3xl border border-amber-200 bg-amber-50/70 p-5 text-[15px] leading-relaxed text-ink-800 sm:p-6 print:hidden">
       <p className="font-semibold text-ink-900">עוד צעד אחד: לחבר מודל תמונות</p>
       <p className="mt-1 text-ink-600">כל דף נוצר על ידי מודל AI מתוך התמונה שלך. כדי שזה יעבוד צריך מפתח API של OpenAI או של Google Gemini:</p>
-      <ol className="mt-3 list-decimal space-y-1 pe-1 ps-5 text-ink-700">
-        <li>בתיקיית הפרויקט, העתיקי את הקובץ <code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">.env.example</code> לקובץ חדש בשם <code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">.env.local</code></li>
-        <li>הדביקי בו את המפתח: <code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">OPENAI_API_KEY=sk-...</code> או <code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">GEMINI_API_KEY=...</code></li>
-        <li>עצרי את השרת והפעילי אותו מחדש (<code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">npm run dev</code>)</li>
+      <p className="mt-3 font-medium text-ink-800">באתר שפורסם ב-Vercel:</p>
+      <ol className="mt-1 list-decimal space-y-1 pe-1 ps-5 text-ink-700">
+        <li>בפרויקט ב-Vercel: <b>Settings</b> ← <b>Environment Variables</b></li>
+        <li>Key: <code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">GEMINI_API_KEY</code> (או <code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">OPENAI_API_KEY</code>) · Value: המפתח שלך · <b>Save</b></li>
+        <li>בלשונית <b>Deployments</b>: שלוש הנקודות ⋯ ליד הפרסום העליון ← <b>Redeploy</b></li>
+      </ol>
+      <p className="mt-3 font-medium text-ink-800">בהרצה על המחשב:</p>
+      <ol className="mt-1 list-decimal space-y-1 pe-1 ps-5 text-ink-700">
+        <li>מעתיקים את <code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">.env.example</code> לקובץ <code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">.env.local</code> ומדביקים בו את המפתח</li>
+        <li>מפעילים מחדש את השרת (<code dir="ltr" className="rounded bg-white px-1.5 py-0.5 text-sm">npm run dev</code>)</li>
       </ol>
       <p className="mt-3 text-sm text-ink-500">ההסבר המלא, כולל איפה מוציאים מפתח, נמצא בקובץ README.md.</p>
     </div>
