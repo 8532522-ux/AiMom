@@ -387,7 +387,7 @@ export default function Studio() {
               {!photo && <p className="mt-2 text-center text-sm text-ink-500">כדי ליצור דף צריך קודם להעלות תמונה של הילד</p>}
               {photo && provider && !configured && <p className="mt-2 text-center text-sm text-ink-500">צריך לחבר מפתח API לפני שאפשר ליצור דפים (הסבר למעלה)</p>}
               {dirty && !loading && <p className="mt-2 text-center text-sm text-sage-700">שינית הגדרות – לחצי ״צרי דף חדש״ כדי ליצור את הדף מחדש</p>}
-              {error && <p className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-center text-sm leading-relaxed text-red-800">{error}</p>}
+              {error && <p className="mt-2 whitespace-pre-line break-words rounded-xl bg-red-50 px-3 py-2 text-center text-sm leading-relaxed text-red-800">{error}</p>}
             </div>
           </div>
 

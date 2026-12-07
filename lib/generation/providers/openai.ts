@@ -5,7 +5,7 @@ import { ProviderError, httpError, parseDataUrl, type ImageProvider } from "./ty
 const SIZES = { portrait: "1024x1536", square: "1024x1024", landscape: "1536x1024" } as const;
 
 export function createOpenAIProvider(): ImageProvider | null {
-  const key = process.env.OPENAI_API_KEY?.trim();
+  const key = process.env.OPENAI_API_KEY?.trim().replace(/^["']|["']$/g, "").trim();
   if (!key) return null;
   const base = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/$/, "");
   // Empty = let OpenAI use its current default image model for edits.

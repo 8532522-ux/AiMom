@@ -7,7 +7,7 @@ const ASPECTS = { portrait: "2:3", square: "1:1", landscape: "3:2" } as const;
 interface Part { text?: string; inlineData?: { mimeType?: string; data?: string }; inline_data?: { mime_type?: string; data?: string } }
 
 export function createGeminiProvider(): ImageProvider | null {
-  const key = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY)?.trim();
+  const key = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY)?.trim().replace(/^["']|["']$/g, "").trim();
   if (!key) return null;
   const base = (process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com/v1beta").replace(/\/$/, "");
   const model = process.env.GEMINI_IMAGE_MODEL?.trim() || "gemini-3.1-flash-image";
@@ -42,7 +42,11 @@ export function createGeminiProvider(): ImageProvider | null {
         res = await call({ contents, generationConfig: { responseModalities: ["TEXT", "IMAGE"] } });
         text = await res.text();
       }
-      if (!res.ok) throw httpError("Gemini", res.status, text);
+      if (!res.ok) {
+        // Safe hint about the key's shape (never its value): Google AI Studio keys start with "AIza".
+        const hint = key!.startsWith("AIza") ? "" : `שימי לב: המפתח שהוגדר לא מתחיל ב-AIza (אורך ${key!.length} תווים) – ייתכן שהודבק ערך אחר.`;
+        throw httpError("Gemini", res.status, text, hint);
+      }
 
       const json = JSON.parse(text) as {
         candidates?: { content?: { parts?: Part[] }; finishReason?: string }[];
