@@ -43,8 +43,9 @@ export function createGeminiProvider(): ImageProvider | null {
         text = await res.text();
       }
       if (!res.ok) {
-        // Safe hint about the key's shape (never its value): Google AI Studio keys start with "AIza".
-        const hint = key!.startsWith("AIza") ? "" : `שימי לב: המפתח שהוגדר לא מתחיל ב-AIza (אורך ${key!.length} תווים) – ייתכן שהודבק ערך אחר.`;
+        // Only when Google says the key itself is invalid, add a safe hint about its length (never its value).
+        const invalidKey = /api key not valid|api_key_invalid/i.test(text);
+        const hint = invalidKey ? `(המפתח שהוגדר באורך ${key!.length} תווים – מפתח תקין ארוך בדרך כלל מ-35 תווים.)` : "";
         throw httpError("Gemini", res.status, text, hint);
       }
 

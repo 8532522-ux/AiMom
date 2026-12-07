@@ -60,7 +60,7 @@ export function httpError(provider: string, status: number, body: string, hint =
   else if (status === 403 && (lower.includes("referer") || lower.includes("restrict") || lower.includes("blocked")))
     msg = `למפתח יש הגבלות שימוש שחוסמות את האתר. צרי מפתח חדש בלי הגבלות ב-aistudio.google.com/apikey.`;
   else if (status === 429 || lower.includes("quota") || lower.includes("billing") || lower.includes("insufficient") || lower.includes("exhausted"))
-    msg = `${provider} דחה את הבקשה בגלל מכסה או חיוב. במודלי תמונה זה בדרך כלל אומר שצריך להפעיל חיוב (Billing) בחשבון – בגוגל: aistudio.google.com ← Get API key ← Set up billing. אם כבר הופעל, נסי שוב בעוד דקה.`;
+    msg = `${provider} דחה את הבקשה בגלל מכסה או חיוב. במודלי תמונה זה בדרך כלל אומר שצריך להפעיל חיוב (Billing) בפרויקט של המפתח – ב-Google: aistudio.google.com/apikey ← "Set up billing" ליד הפרויקט. אם החיוב כבר פעיל, נסי שוב בעוד דקה.`;
   else if (status === 403)
     msg = `${provider} דחה את המפתח (אין הרשאה).`;
   else if (status === 404 || (lower.includes("model") && lower.includes("not found")))
